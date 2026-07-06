@@ -1,0 +1,52 @@
+server:
+  port: 8081
+  servlet:
+    context-path: /api/v1
+
+spring:
+  application:
+    name: erasm-backend
+
+  # Swap to MySQL for real use; H2 in-memory lets you run the project immediately.
+  datasource:
+    url: jdbc:h2:mem:erasm;MODE=MySQL
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+
+  # --- MySQL profile (uncomment and set env vars to use it) ---
+  # datasource:
+  #   url: jdbc:mysql://localhost:3306/erasm_db?useSSL=false&serverTimezone=UTC
+  #   username: ${DB_USERNAME:root}
+  #   password: ${DB_PASSWORD:root}
+  #   driver-class-name: com.mysql.cj.jdbc.Driver
+
+  sql:
+    init:
+      mode: always
+
+  jpa:
+    defer-datasource-initialization: true   # let Hibernate create tables BEFORE data.sql runs
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+    open-in-view: false
+
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:change-this-to-a-long-random-secret-in-production-min-256-bits}
+    expiration-ms: 86400000   # 24 hours
+
+logging:
+  level:
+    root: INFO
+    com.erasm: DEBUG
+    org.springframework.security: WARN
